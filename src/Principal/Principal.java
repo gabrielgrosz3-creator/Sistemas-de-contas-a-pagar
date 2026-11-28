@@ -92,7 +92,7 @@ public class Principal {
         if (posicao == -1) {
             JOptionPane.showMessageDialog(null, "Não foi possível encontrar o Documento!");
         } else {
-            JOptionPane.showMessageDialog(null, "Documento:" + documento[posicao] + "\nDescrição:" + descricao[posicao] + "\nBeneficiário:" + beneficiario[posicao] + "\nValor da Conta: R$" + valordebito[posicao] + "\nSaldo devedor: R$" + saldodevedor[posicao] + "\nVencimento:" + vencimento[posicao]);
+            JOptionPane.showMessageDialog(null, "Documento:" + documento[posicao] + "\nDescrição:" + descricao[posicao] + "\nBeneficiário:" + beneficiario[posicao] + "\nValor da Conta: R$" + valordebito[posicao] + "\nSaldo devedor: R$" + saldodevedor[posicao] + "\nVencimento:" + vencimento[posicao].format(data));
             double valorpago;
             do {
                 valorpago = Double.parseDouble(JOptionPane.showInputDialog("Digite o valor à pagar:"));
@@ -196,6 +196,11 @@ public class Principal {
          break;
         }
           }    
+         if (!confere) {
+        JOptionPane.showMessageDialog(null,
+                "Conta não encontrada!");
+    }
+}  
 
     static void excluirConta() {
          long doc = Long.parseLong(
@@ -286,6 +291,13 @@ public class Principal {
                 totalEncontradas++;
             }
         }
+            if (totalEncontradas == 0) {
+        JOptionPane.showMessageDialog(null,
+                "Nenhuma conta encontrada no período.");
+       } else {
+        JOptionPane.showMessageDialog(null, relatorio);
+       }
+      }
         
 
     static void relatorioAtrasados() {
